@@ -1,5 +1,6 @@
-package com.indioalba.moviesapp
+package com.indioalba.moviesapp.ui
 
+import android.content.Intent
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.ComponentActivity
@@ -7,6 +8,8 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Surface
+import com.indioalba.moviesapp.data.Movie
+import com.indioalba.moviesapp.ui.DetailActivity
 import com.indioalba.moviesapp.ui.screens.home.HomeScreen
 import com.indioalba.moviesapp.ui.theme.MoviesAppTheme
 
@@ -20,14 +23,17 @@ class MainActivity : ComponentActivity() {
                 Surface {
                     HomeScreen(
                         onMovieClick = { movie ->
-                            Toast.makeText(
-                                this,
-                                "I have changed this on my home The Movie clicked: ${movie.title}",
-                                Toast.LENGTH_SHORT
-                            ).show()
+                            navigateToDetailScreen(movie)
                         })
                 }
             }
         }
+    }
+
+    private fun navigateToDetailScreen(movie: Movie) {
+        // let´s navigate to DetailActivity
+        val intent = Intent(this, DetailActivity::class.java)
+        intent.putExtra("movie_id", movie.id)
+        startActivity(intent)
     }
 }
