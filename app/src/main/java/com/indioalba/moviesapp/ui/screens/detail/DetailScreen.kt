@@ -40,7 +40,7 @@ fun DetailScreen() {
                         IconButton(onClick = {}) {
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                                contentDescription = "Navigate Back"
+                                contentDescription = "Go Back"
                             )
                         }
                     }
