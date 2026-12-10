@@ -1,5 +1,5 @@
 package com.indioalba.moviesapp.ui.screens.detail
-
+/*
 import android.util.Log
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.aspectRatio
@@ -71,4 +71,4 @@ fun DetailScreen() {
             }
         }
     }
-}
+}*/

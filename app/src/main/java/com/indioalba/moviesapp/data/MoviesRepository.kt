@@ -1,9 +1,5 @@
 package com.indioalba.moviesapp.data
 
-import com.indioalba.moviesapp.BuildConfig
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
-
 class MoviesRepository {
 
     suspend fun fetchPopularMovies(): List<Movie> =
@@ -16,5 +12,11 @@ private fun RemoteMovie.toDomainMovie(): Movie = Movie(
     id = id,
     title = title,
     description = overview,
-    poster = posterPath?.let { "https://image.tmdb.org/t/p/w500$it" } ?: ""
+    poster = posterPath?.let { "https://image.tmdb.org/t/p/w500$it" } ?: "",
+    releaseDate = releaseDate,
+    backdropPath = backdropPath,
+    originalTitle = originalTitle,
+    originalLanguage = originalLanguage,
+    voteAverage = voteAverage,
+    popularity = popularity,
 )
