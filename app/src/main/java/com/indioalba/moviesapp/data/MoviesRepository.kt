@@ -6,11 +6,10 @@ import kotlinx.coroutines.withContext
 
 class MoviesRepository {
 
-    suspend fun fetchPopularMovies(): List<Movie> = withContext(Dispatchers.IO) {
-        MoviesClient.service.listPopularMovies(BuildConfig.TMDB_API_KEY, "US")
+    suspend fun fetchPopularMovies(): List<Movie> =
+        MoviesClient.service.listPopularMovies("US")
             .results
             .map { it.toDomainMovie() }
-    }
 }
 
 private fun RemoteMovie.toDomainMovie(): Movie = Movie(
