@@ -6,6 +6,10 @@ class MoviesRepository {
         MoviesClient.service.listPopularMovies("US")
             .results
             .map { it.toDomainMovie() }
+
+    suspend fun fetchMovieDetails(movieId: Int): Movie =
+        MoviesClient.service.movieDetail(movieId)
+            .toDomainMovie()
 }
 
 private fun RemoteMovie.toDomainMovie(): Movie = Movie(
