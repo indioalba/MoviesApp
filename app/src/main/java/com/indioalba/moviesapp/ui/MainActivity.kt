@@ -10,6 +10,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Surface
 import com.indioalba.moviesapp.data.Movie
 import com.indioalba.moviesapp.ui.DetailActivity
+import com.indioalba.moviesapp.ui.screens.Screen
 import com.indioalba.moviesapp.ui.screens.home.HomeScreen
 import com.indioalba.moviesapp.ui.theme.MoviesAppTheme
 
@@ -19,13 +20,11 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            MoviesAppTheme {
-                Surface {
-                    HomeScreen(
-                        onMovieClick = { movie ->
-                            navigateToDetailScreen(movie)
-                        })
-                }
+            Screen {
+                HomeScreen(
+                    onMovieClick = { movie ->
+                        navigateToDetailScreen(movie)
+                    })
             }
         }
     }

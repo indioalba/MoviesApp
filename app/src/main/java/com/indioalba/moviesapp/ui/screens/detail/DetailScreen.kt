@@ -1,7 +1,9 @@
 package com.indioalba.moviesapp.ui.screens.detail
-/*
-import android.util.Log
+
+import android.annotation.SuppressLint
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -10,65 +12,90 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.indioalba.moviesapp.R
-import com.indioalba.moviesapp.data.movies
+import com.indioalba.moviesapp.data.Movie
 import com.indioalba.moviesapp.ui.screens.Screen
 
+
 @OptIn(ExperimentalMaterial3Api::class)
+@SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
 @Composable
-fun DetailScreen() {
-    val movie = movies[0]
+fun DetailScreen(vm: DetailViewModel, onBack: () -> Unit) {
+
+    val state = vm.state
+
     Screen {
+        val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
         Scaffold(
             topBar = {
                 TopAppBar(
-                    title = { Text(text = movie.title) },
                     navigationIcon = {
-                        IconButton(onClick = {}) {
+                        IconButton(onClick = onBack) {
                             Icon(
-                                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                                contentDescription = "Go Back"
+                                imageVector = Icons.AutoMirrored.Default.ArrowBack,
+                                contentDescription = stringResource(R.string.on_back)
                             )
                         }
-                    }
+                    },
+                    title = { Text(state.movie?.title ?: stringResource(R.string.app_name)) },
+                    scrollBehavior = scrollBehavior
                 )
-            }
-        ) { paddingValues ->
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(paddingValues)
-                    .verticalScroll(rememberScrollState())
-            ) {
-                AsyncImage(
-                    model = movie.poster,
-                    contentDescription = movie.title,
-                    placeholder = painterResource(R.drawable.ic_launcher_background),
-                    contentScale = ContentScale.Crop,
-                    onError = { Log.e("Coil", "Image load failed - " + "" + it.result.throwable) },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .aspectRatio(16/9f)
-                )
-                Text(
-                    text = "Description of the movie lorem ipsum dolor sit amet. Description of the movie lorem ipsum dolor sit amet .Description of the movie lorem ipsum dolor sit amet. Description of the movie lorem ipsum dolor sit amet. Description of the movie lorem ipsum dolor sit amet .Description of the movie lorem ipsum dolor sit amet. Description of the movie lorem ipsum dolor sit amet. Description of the movie lorem ipsum dolor sit amet .Description of the movie lorem ipsum dolor sit amet. Description of the movie lorem ipsum dolor sit amet. Description of the movie lorem ipsum dolor sit amet .Description of the movie lorem ipsum dolor sit amet. Description of the movie lorem ipsum dolor sit amet. Description of the movie lorem ipsum dolor sit amet .Description of the movie lorem ipsum dolor sit amet. Description of the movie lorem ipsum dolor sit amet. Description of the movie lorem ipsum dolor sit amet .Description of the movie lorem ipsum dolor sit amet. Description of the movie lorem ipsum dolor sit amet. Description of the movie lorem ipsum dolor sit amet .Description of the movie lorem ipsum dolor sit amet. Description of the movie lorem ipsum dolor sit amet. Description of the movie lorem ipsum dolor sit amet .Description of the movie lorem ipsum dolor sit amet.",
-                    style = MaterialTheme.typography.bodyMedium,
-                    modifier = Modifier.padding(16.dp)
-                )
+            },
+            modifier = Modifier
+                .fillMaxSize()
+        ) { innerPadding ->
+
+            if (state.isLoading) {
+                LoadingDetail(innerPadding)
+            } else if (state.movie != null) {
+                MovieDetail(state.movie)
             }
         }
     }
-}*/
+}
+
+@Composable
+fun LoadingDetail(innerPadding: PaddingValues) {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(innerPadding),
+        contentAlignment = Alignment.Center
+    ) {
+        CircularProgressIndicator()
+    }
+}
+
+@Composable
+fun MovieDetail(movie: Movie) {
+
+    Column(
+        modifier = Modifier.verticalScroll(rememberScrollState())
+    ) {
+        AsyncImage(
+            model = movie.backdrop,
+            contentDescription = null,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier
+                .fillMaxWidth()
+                .aspectRatio(16 / 9f)
+        )
+        Text(text = movie.description, modifier = Modifier.padding(16.dp))
+
+    }
+}

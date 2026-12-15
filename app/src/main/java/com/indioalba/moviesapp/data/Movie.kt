@@ -9,7 +9,7 @@ data class Movie(
     val description: String,
     val poster: String,
     val releaseDate: String,
-    val backdropPath: String?,
+    val backdrop: String,
     val originalTitle: String,
     val originalLanguage: String,
     val voteAverage: Double,

@@ -7,6 +7,7 @@ import retrofit2.http.Query
 
 interface MoviesService {
 
+    // https://developer.themoviedb.org/reference/discover-movie
     @GET("discover/movie?sort_by=popularity.desc")
     suspend fun listPopularMovies(
         @Query("region") region: String
