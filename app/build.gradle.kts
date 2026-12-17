@@ -4,8 +4,13 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.kotlin.serialization)
+    id("dev.detekt")
 }
 
+detekt {
+    buildUponDefaultConfig = true
+    allRules = false
+}
 android {
     namespace = "com.indioalba.moviesapp"
     compileSdk {
