@@ -1,21 +1,28 @@
 package com.indioalba.moviesapp.data
 
-import com.indioalba.moviesapp.BuildConfig
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
-
 class MoviesRepository {
 
-    suspend fun fetchPopularMovies(): List<Movie> = withContext(Dispatchers.IO) {
-        MoviesClient.service.listPopularMovies(BuildConfig.TMDB_API_KEY, "US")
+    suspend fun fetchPopularMovies(): List<Movie> =
+        MoviesClient.service.listPopularMovies("US")
             .results
-            .map { it.toDomainMovie() }
-    }
+            .map { remoteMovie ->
+                remoteMovie.toDomainMovie()
+            }
+
+    suspend fun fetchMovieDetails(movieId: Int): Movie =
+        MoviesClient.service.movieDetail(movieId)
+            .toDomainMovie()
 }
 
 private fun RemoteMovie.toDomainMovie(): Movie = Movie(
     id = id,
     title = title,
     description = overview,
-    poster = posterPath?.let { "https://image.tmdb.org/t/p/w500$it" } ?: ""
+    poster = posterPath?.let { "https://image.tmdb.org/t/p/w500$it" } ?: "",
+    releaseDate = releaseDate,
+    backdrop = backdropPath?.let { "https://image.tmdb.org/t/p/w500$it" } ?: "",
+    originalTitle = originalTitle,
+    originalLanguage = originalLanguage,
+    voteAverage = voteAverage,
+    popularity = popularity,
 )
