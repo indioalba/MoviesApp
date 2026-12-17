@@ -22,7 +22,9 @@ class DetailActivity : ComponentActivity() {
         setContent {
             DetailScreen(
                 vm = DetailViewModel(movieId = movieId),
-                onBack = {}
+                onBack = {
+                    finish()
+                }
             )
         }
     }
